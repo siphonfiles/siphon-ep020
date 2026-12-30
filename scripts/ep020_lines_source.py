@@ -77,7 +77,7 @@ vo("d2", "A mansion in Beverly Hills. An apartment in New York. A house in Londo
 vo("d3", "A share in a boutique hotel in Beverly Hills.", "S4")
 vo("d4", "Paintings by Van Gogh, Monet, Picasso and Basquiat.", "S3")
 vo("d5", "Diamond jewellery worth millions.", "S3")
-vo("d5b", "Chartered private jets. Parties that went on for days, prosecutors say.", "S7")
+vo("d5b", "Chartered private jets. Lavish parties, prosecutors say.", "S7")
 vo("d6", "Nights in casinos.", "S3")
 vo("d7", "And a Hollywood film. The Wolf of Wall Street.", "S3")
 vo("d8", "A film about a fraudster, paid for, prosecutors say, with stolen money.", "S3")
