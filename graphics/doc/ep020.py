@@ -201,7 +201,7 @@ def build(tl):
     L("e4", IL("e4_envelope_cash", "in", kicker="> $1.6 BILLION IN BRIBES, PROSECUTORS SAID", source="[S6]"), ST("To win the business.", G_, v=14))
     L("e4b", ST("Project Magnolia.", I_, v=15), ST("Project Maximus. Project Catalyze.", A, v=16))
     L("e5", IL("e5_witness_stand", "in", kicker="TIM LEISSNER · PLEADED GUILTY · TESTIFIED", source="[S7]"),
-        P(E.big_number_v, v=3, value=73, prefix="\u2248 $", suffix=" MILLION", decimals=0,
+        P(E.big_number_v, v=1, value=73, prefix="\u2248 $", suffix=" MILLION", decimals=0,
           caption="WHAT HE MADE FROM THE SCHEME · PROSECUTORS", source="[S7]"))
     L("e6", IL("e6_jury_box", "in", kicker="ROGER NG · A JURY: GUILTY · 10 YEARS", source="[S7]"))
     L("e7", P(G.sentences, upto=2, v=0, source="[S7]"))
@@ -222,7 +222,7 @@ def build(tl):
     L("h6b", IL("d2c_london_townhouse", "in", kicker="2019 · > $700 MILLION IN ASSETS GIVEN UP", source="[S4]"),
         IL("d4b_painting_crate", "in", kicker="AMERICA · BRITAIN · SWITZERLAND · NO ADMISSION OF GUILT", source="[S4]"))
     L("h7", IL("h8_vault_return", "in", kicker="RETURNED BY THE US", source="[S14]"),
-        P(E.big_number_v, v=5, value=1.4, prefix="\u2248 $", suffix=" BILLION", decimals=1, caption="RETURNED OR HELPED RETURN · US", source="[S14]"))
+        P(E.big_number_v, v=0, value=1.4, prefix="\u2248 $", suffix=" BILLION", decimals=1, caption="RETURNED OR HELPED RETURN · US", source="[S14]"))
     L("h8", P(G.debt_ledger, v=0, source="[S10]"), IL("h4b_plain_notes", "in", kicker="RM 31.3 BILLION RECOVERED", source="[S10]"))
     L("h9", ST("That sounds like a happy ending.", I_, v=24))
     L("h10", IL("h10_interest_clock", "in", statement="Borrowed money comes with interest."))
