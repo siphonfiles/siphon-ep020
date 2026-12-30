@@ -289,6 +289,21 @@ elif THEME == "ep019":
     SERIF = os.environ.get("SIPHON_SERIF", "Noto Serif")
 
 
+# SIPHON_THEME=ep020 (1MDB): deep teal-green black (humid tropical night), amber lamplight as accent, red only for
+# the losses; backdrop: three faint doors side by side, light leaking under one at a time, dots of money
+# drifting through them.
+elif THEME == "ep020":
+    BG = (0x08 / 255, 0x12 / 255, 0x0F / 255)
+    AMBER = (0xE8 / 255, 0x91 / 255, 0x3A / 255)
+    INK = (0xE9 / 255, 0xF1 / 255, 0xEE / 255)
+    GREY = (0x8F / 255, 0xA3 / 255, 0x9C / 255)
+    DIM = (0x13 / 255, 0x22 / 255, 0x1D / 255)
+    RED = (0xE5 / 255, 0x48 / 255, 0x4A / 255)
+    HEAD = os.environ.get("SIPHON_HEAD", "Inter")
+    MONO = os.environ.get("SIPHON_MONO", "JetBrains Mono")
+    SERIF = os.environ.get("SIPHON_SERIF", "Noto Serif")
+
+
 # --- easing ------------------------------------------------------------------
 def clamp(x, a=0.0, b=1.0):
     return max(a, min(b, x))
@@ -1033,6 +1048,36 @@ def backdrop_coin(ctx, t):
     ctx.stroke()
     ctx.restore()
 
+
+def backdrop_doors(ctx, t):
+    """ep020 backdrop: three faint doors on the right; light leaks under one at a time; amber dots drift
+    left to right through the doors and fade out."""
+    ctx.save()
+    x0, y0, dw, dh, g = W - 640, 250, 150, 330, 40
+    lit = int(t / 6.0) % 3
+    for k in range(3):
+        x = x0 + k * (dw + g)
+        ctx.set_source_rgba(AMBER[0], AMBER[1], AMBER[2], 0.05)
+        ctx.set_line_width(2.5)
+        ctx.rectangle(x, y0, dw, dh)
+        ctx.stroke()
+        ctx.arc(x + dw - 24, y0 + dh * 0.55, 5, 0, 2 * math.pi)
+        ctx.stroke()
+        a = 0.10 * (0.6 + 0.4 * math.sin(t * 1.3)) if k == lit else 0.025
+        ctx.set_source_rgba(AMBER[0], AMBER[1], AMBER[2], a)
+        ctx.rectangle(x + 6, y0 + dh + 4, dw - 12, 3)
+        ctx.fill()
+    for i in range(14):
+        u = ((t * 0.035) + i / 14.0) % 1.0
+        k = i % 3
+        x = x0 - 260 + u * (3 * (dw + g) + 260)
+        y = y0 + dh * (0.35 + 0.08 * k) + 10 * math.sin(i * 2.1 + t * 0.7)
+        al = 0.07 * math.sin(math.pi * u)
+        ctx.set_source_rgba(AMBER[0], AMBER[1], AMBER[2], al)
+        ctx.arc(x, y, 3.2, 0, 2 * math.pi)
+        ctx.fill()
+    ctx.restore()
+
 def backdrop_keypad(ctx, t):
     """ep018 backdrop: a faint 3x4 keypad on the right, a dispenser slot whose light breathes, notes sliding out."""
     ctx.save()
@@ -1154,6 +1199,8 @@ def _render_frame(i):
         backdrop_keypad(ctx, t)
     elif THEME == "ep019":
         backdrop_coin(ctx, t)
+    elif THEME == "ep020":
+        backdrop_doors(ctx, t)
     for start, end, fn, params in _TIMELINE:
         if start <= t < end:
             ctx.save()
