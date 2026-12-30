@@ -10,8 +10,8 @@ RUNS = ["run-18", "run-19"]           # later runs replace earlier ones (fixes)
 REJECT = set(json.load(open("illustrations/ep020/rejected.json")))
 BLUR = {"e10_wanted_board": [(500, 150, 800, 250), (1270, 150, 1560, 260), (1300, 470, 1560, 560)],
         "h13_calendar_2039": [(230, 100, 1560, 175), (860, 200, 1000, 280)],
-        "k6_two_nameplates": [(212, 696, 902, 856), (1132, 696, 1832, 856)],
-        "d8_clapperboard": [(320, 200, 880, 620)]}
+        "k6_two_nameplates": [(190, 680, 930, 900), (1110, 680, 1860, 900), (190, 860, 930, 1010), (1110, 860, 1860, 1010), (300, 700, 830, 880), (300, 700, 830, 880), (1200, 700, 1780, 880)],
+        "d8_clapperboard": [(320, 200, 880, 620), (430, 620, 1000, 900), (480, 660, 960, 880)]}
 OUTSIDE = {"a2_power_plant_site", "b2_oil_derrick", "b3_swiss_bank", "b9_la_hills_night", "d10b_singapore_towers",
            "d2_beverly_mansion", "d2c_london_townhouse", "e11_harbour_city_fog", "e3_courthouse_ny", "f6_street_morning",
            "h3_palace_justice", "k11_official_car", "k2_bank_tower", "k5_desert_tower", "t1_superyacht_night",
